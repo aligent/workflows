@@ -8,8 +8,8 @@ runs:
   steps:
     - name: Install safe-chain
       env:
-        SAFE_CHAIN_INSTALLER_VERSION: "1.5.27"
-        SAFE_CHAIN_INSTALLER_SHA256: "600ebddcb3aaf1fd53653a8d7985df44528722c0f5ee7eb9fff86f26a1a4e5a8"
+        SAFE_CHAIN_INSTALLER_VERSION: "1.5.30"
+        SAFE_CHAIN_INSTALLER_SHA256: "c2e65ef2ae0d51cd120866297089dde88a148a0e8a4816a111c43bd60ab8293d"
       shell: bash
       run: |
         if [[ -n "${SAFE_CHAIN_VERSION+x}" ]]; then
