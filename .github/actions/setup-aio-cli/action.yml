@@ -17,7 +17,7 @@ runs:
       shell: bash
       env:
         AIO_CLI_VERSION: ${{ inputs.version }}
-      run: |
+      run: | # zizmor: ignore[github-env] writes a fixed path under $RUNNER_TEMP, no input reaches GITHUB_PATH
         aio_cli_dir="$RUNNER_TEMP/aio-cli"
         mkdir -p "$aio_cli_dir"
         cd "$aio_cli_dir"
