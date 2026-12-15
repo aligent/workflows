@@ -6,3 +6,21 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+
+  # Locked Adobe I/O CLI installs used by the install-aio-cli action.
+  # Each v<major> folder stays on its major; a new major gets a new folder.
+  - package-ecosystem: "npm"
+    directories:
+      - "/.github/actions/install-aio-cli/v*"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "@adobe/aio-cli"
+        update-types: ["version-update:semver-major"]
+      # Pinned in package.json overrides: 1.4.14+ breaks @mischnic/json-sourcemap (Parcel).
+      - dependency-name: "@lezer/lr"
+    groups:
+      aio-cli:
+        patterns: ["*"]

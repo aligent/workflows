@@ -39,10 +39,13 @@ on:
         type: string
         required: true
       aio-cli-version:
-        description: Adobe I/O CLI version to install
+        description: >
+          Adobe I/O CLI major version to install (11 or 12; defaults to 11). The exact
+          version comes from a lockfile committed in this repository. Full versions and
+          ranges such as 11.x.x are deprecated: only their major version is used.
         type: string
         required: false
-        default: 11.x.x
+        default: ''
       app-directory:
         description: >
           Working directory for the app, relative to the repo root.
@@ -108,9 +111,8 @@ jobs:
         run: yarn install
 
       - name: Setup Adobe I/O CLI
-        uses: adobe/aio-cli-setup-action@5a7a7313f7024283e7eb384dc79b69b02effb307 #v1.3.0
+        uses: $/.github/actions/install-aio-cli
         with:
-          os: ubuntu-latest
           version: ${{ inputs.aio-cli-version }}
 
       - name: Authenticate with Adobe I/O
