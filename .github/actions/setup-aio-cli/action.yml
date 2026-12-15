@@ -1,8 +1,9 @@
 name: Setup Adobe I/O CLI
 description: |
   Installs the Adobe I/O CLI and adds it to PATH for later steps in the job.
-  The CLI is installed under $RUNNER_TEMP/aio-cli rather than the system prefix, so it
-  needs no sudo and the install goes through safe-chain. Run it after install-safe-chain.
+  The CLI is installed as a project in $RUNNER_TEMP/aio-cli rather than globally, so it
+  needs no sudo, the install goes through safe-chain, and npm overrides apply (npm ignores
+  them for global installs). Run it after install-safe-chain.
 
 inputs:
   version:
@@ -18,6 +19,15 @@ runs:
         AIO_CLI_VERSION: ${{ inputs.version }}
       run: |
         aio_cli_dir="$RUNNER_TEMP/aio-cli"
-        npm install -g --prefix "$aio_cli_dir" --no-audit --no-fund "@adobe/aio-cli@$AIO_CLI_VERSION"
-        echo "$aio_cli_dir/bin" >> "$GITHUB_PATH"
-        "$aio_cli_dir/bin/aio" --version
+        mkdir -p "$aio_cli_dir"
+        cd "$aio_cli_dir"
+
+        jq -n --arg version "$AIO_CLI_VERSION" '{
+          private: true,
+          dependencies: { "@adobe/aio-cli": $version },
+          overrides: { "@lezer/lr": "1.4.13" }
+        }' > package.json
+
+        npm install --no-audit --no-fund
+        echo "$aio_cli_dir/node_modules/.bin" >> "$GITHUB_PATH"
+        "$aio_cli_dir/node_modules/.bin/aio" --version
