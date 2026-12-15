@@ -113,6 +113,13 @@ jobs:
           os: ubuntu-latest
           version: ${{ inputs.aio-cli-version }}
 
+      - name: Pin @lezer/lr to work around 1.4.14 breaking change
+        run: |
+          # @lezer/lr@1.4.14 throws on unknown dialect names, breaking
+          # @mischnic/json-sourcemap which passes an unregistered "json" dialect.
+          # Remove this step once @mischnic/json-sourcemap is fixed upstream.
+          npm install -g @lezer/lr@1.4.13
+
       - name: Authenticate with Adobe I/O
         uses: adobe/aio-apps-action@6d7fdea67de9ef5ee3bf4c730aeaa5eaa7e2c533 #v4.1.0
         with:
