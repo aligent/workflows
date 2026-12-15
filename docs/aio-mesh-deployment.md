@@ -7,7 +7,7 @@ Creates or updates an Adobe I/O API Mesh. Automatically detects whether the mesh
 | Name | Required | Type | Default | Description |
 |------|----------|------|---------|-------------|
 | `environment` | ✅ | string | | GitHub environment to run in |
-| `aio-cli-version` | ❌ | string | `11.x.x` | Adobe I/O CLI version to install |
+| `aio-cli-version` | ❌ | string | | **Deprecated.** The Adobe I/O CLI version now comes from a lockfile in this repository ([`install-aio-cli`](../.github/actions/install-aio-cli)). If set, only the major version is used to pick the lockfile; currently only `11` is available. |
 | `mesh-config` | ❌ | string | `mesh.json` | Path to the mesh config file, relative to `mesh-directory` |
 | `mesh-directory` | ❌ | string | `.` | Working directory for the mesh, relative to the repo root. Use for NX monorepo subdirectories. |
 | `package-manager` | ❌ | string | `yarn` | Node package manager to use (`npm` or `yarn`) |

@@ -7,7 +7,7 @@ Deploys an Adobe I/O App Builder application using `aio app deploy`. Supports bo
 | Name | Required | Type | Default | Description |
 |------|----------|------|---------|-------------|
 | `environment` | ✅ | string | | GitHub environment to run in |
-| `aio-cli-version` | ❌ | string | `11.x.x` | Adobe I/O CLI version to install |
+| `aio-cli-version` | ❌ | string | | **Deprecated.** The Adobe I/O CLI version now comes from a lockfile in this repository ([`install-aio-cli`](../.github/actions/install-aio-cli)). If set, only the major version is used to pick the lockfile; currently only `11` is available. |
 | `app-directory` | ❌ | string | `.` | Working directory for the app, relative to the repo root. Use for NX monorepo subdirectory apps. |
 | `package-manager` | ❌ | string | `yarn` | Node package manager to use (`npm` or `yarn`) |
 | `debug` | ❌ | boolean | `false` | Enable verbose logging |

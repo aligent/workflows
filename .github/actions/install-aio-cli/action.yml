@@ -1,0 +1,64 @@
+name: Install Adobe I/O CLI
+description: |
+  Installs the Adobe I/O CLI from a committed lockfile, so every run gets the same
+  dependency tree. Adds `aio` to PATH for later steps.
+  Run this after actions/setup-node and install-safe-chain, so safe-chain checks the install.
+
+  To update the CLI, change the version in v<major>/package.json and regenerate the
+  lockfile with `npm install --package-lock-only` in that folder (Dependabot also opens
+  these updates).
+
+inputs:
+  version:
+    description: |
+      Deprecated: the CLI version now comes from the committed lockfile.
+      If set, only the major version is used, to select v<major>/package-lock.json.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Install Adobe I/O CLI
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        REQUESTED_VERSION: ${{ inputs.version }}
+        DEFAULT_MAJOR: "11"
+      run: |
+        major="$DEFAULT_MAJOR"
+        if [[ -n "$REQUESTED_VERSION" ]]; then
+          echo -n "::warning title=install-aio-cli::"
+          echo -n "The aio-cli-version input is deprecated and will be removed. "
+          echo "The CLI version now comes from a committed lockfile; only the major version is used."
+
+          requested_major="${REQUESTED_VERSION#[~^=v]}"
+          requested_major="${requested_major%%.*}"
+          if [[ ! "$requested_major" =~ ^[0-9]+$ ]]; then
+            echo -n "::error title=install-aio-cli::"
+            echo "Can't read a major version from aio-cli-version '${REQUESTED_VERSION}'."
+            exit 1
+          fi
+          major="$requested_major"
+        fi
+
+        src="$ACTION_PATH/v$major"
+        if [[ ! -f "$src/package-lock.json" ]]; then
+          supported="$(cd "$ACTION_PATH" && ls -d v*/ | tr -d / | paste -sd, -)"
+          echo "::error title=install-aio-cli::No lockfile for Adobe I/O CLI v${major}. Supported: ${supported}."
+          exit 1
+        fi
+
+        dest="$RUNNER_TEMP/aio-cli"
+        mkdir -p "$dest"
+        cp "$src/package.json" "$src/package-lock.json" "$dest/"
+        npm ci --prefix "$dest" --no-audit --no-fund
+
+        # Expose only `aio`. node_modules/.bin also holds npm, npx, yarn and others
+        # from the CLI's dependencies, which would shadow the runner's own tools
+        # (and safe-chain's shims) in later steps.
+        mkdir -p "$dest/bin"
+        ln -sf "$dest/node_modules/.bin/aio" "$dest/bin/aio"
+
+        "$dest/bin/aio" --version
+        echo "$dest/bin" >> "$GITHUB_PATH"

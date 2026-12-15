@@ -7,7 +7,7 @@ Applies web-secure authentication to a specified set of Adobe I/O Runtime action
 | Name | Required | Type | Default | Description |
 |------|----------|------|---------|-------------|
 | `environment` | ✅ | string | | GitHub environment to run in |
-| `aio-cli-version` | ❌ | string | `11.x.x` | Adobe I/O CLI version to install |
+| `aio-cli-version` | ❌ | string | | **Deprecated.** The Adobe I/O CLI version now comes from a lockfile in this repository ([`install-aio-cli`](../.github/actions/install-aio-cli)). If set, only the major version is used to pick the lockfile; currently only `11` is available. |
 | `actions` | ✅ | string | | Newline-separated list of runtime action names to secure |
 
 #### **Variables and Secrets**
