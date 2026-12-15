@@ -11,8 +11,9 @@ description: |
 inputs:
   version:
     description: |
-      Deprecated: the CLI version now comes from the committed lockfile.
-      If set, only the major version is used, to select v<major>/package-lock.json.
+      Major version of the CLI to install (11 or 12); selects v<major>/package-lock.json.
+      Defaults to 11. Full versions and ranges such as `11.x.x` are deprecated: only
+      their major version is used, and a warning is shown.
     required: false
     default: ""
 
@@ -28,12 +29,14 @@ runs:
       run: |
         major="$DEFAULT_MAJOR"
         if [[ -n "$REQUESTED_VERSION" ]]; then
-          echo -n "::warning title=install-aio-cli::"
-          echo -n "The aio-cli-version input is deprecated and will be removed. "
-          echo "The CLI version now comes from a committed lockfile; only the major version is used."
-
           requested_major="${REQUESTED_VERSION#[~^=v]}"
           requested_major="${requested_major%%.*}"
+          if [[ "$requested_major" != "$REQUESTED_VERSION" ]]; then
+            echo -n "::warning title=install-aio-cli::"
+            echo -n "Passing a full version or range in aio-cli-version ('${REQUESTED_VERSION}') is deprecated. "
+            echo -n "The exact version comes from a committed lockfile; only the major version is used. "
+            echo "Pass '${requested_major}' instead."
+          fi
           if [[ ! "$requested_major" =~ ^[0-9]+$ ]]; then
             echo -n "::error title=install-aio-cli::"
             echo "Can't read a major version from aio-cli-version '${REQUESTED_VERSION}'."
@@ -61,4 +64,9 @@ runs:
         ln -sf "$dest/node_modules/.bin/aio" "$dest/bin/aio"
 
         "$dest/bin/aio" --version
-        echo "$dest/bin" >> "$GITHUB_PATH"
+
+    # Kept as its own step so the zizmor exception covers only this line.
+    # The path is fixed (under RUNNER_TEMP) and takes no untrusted input.
+    - name: Add aio to PATH
+      shell: bash
+      run: echo "$RUNNER_TEMP/aio-cli/bin" >> "$GITHUB_PATH" # zizmor: ignore[github-env]

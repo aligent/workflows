@@ -40,8 +40,9 @@ on:
         required: true
       aio-cli-version:
         description: >
-          Deprecated and will be removed. The Adobe I/O CLI version now comes from a
-          lockfile committed in this repository; if set, only the major version is used.
+          Adobe I/O CLI major version to install (11 or 12; defaults to 11). The exact
+          version comes from a lockfile committed in this repository. Full versions and
+          ranges such as 11.x.x are deprecated: only their major version is used.
         type: string
         required: false
         default: ''
