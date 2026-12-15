@@ -55,9 +55,8 @@ jobs:
         uses: $/.github/actions/install-safe-chain
 
       - name: Setup Adobe I/O CLI
-        uses: adobe/aio-cli-setup-action@5a7a7313f7024283e7eb384dc79b69b02effb307 #v1.3.0
+        uses: $/.github/actions/setup-aio-cli
         with:
-          os: ubuntu-latest
           version: ${{ inputs.aio-cli-version }}
 
       - name: Authenticate with Adobe I/O
