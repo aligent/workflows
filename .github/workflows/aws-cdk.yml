@@ -437,7 +437,7 @@ jobs:
 
       - name: Upload synthesis artifacts
         if: inputs.synth == true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         with:
           name: cdk-synthesis-${{ steps.sanitise.outputs.sanitised-cdk-stack-name }}
           path: cdk.out/
@@ -490,7 +490,7 @@ jobs:
 
       - name: Upload diff analysis
         if: inputs.diff == true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         with:
           name: deployment-diff-${{ steps.sanitise.outputs.sanitised-cdk-stack-name }}
           path: deployment-diff.txt
@@ -627,7 +627,7 @@ jobs:
 
       - name: Upload deployment artifacts
         if: inputs.deploy == true && steps.deploy.outputs.status == 'success'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         with:
           name: deployment-outputs-${{ steps.sanitise.outputs.sanitised-cdk-stack-name }}
           path: stack-outputs.json
