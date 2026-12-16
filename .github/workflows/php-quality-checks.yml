@@ -354,7 +354,7 @@ jobs:
             tar -czf dependencies.tar.gz --files-from /dev/null
           fi
 
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         if: steps.check-files.outputs.has-composer == 'true'
         with:
           name: vendor-php${{ inputs.php-version }}
@@ -716,7 +716,7 @@ jobs:
           INPUTS_COVERAGE_THRESHOLD: ${{ inputs.coverage-threshold }}
 
       - name: Upload coverage reports
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         if: always()
         with:
           name: coverage-php${{ inputs.php-version }}
@@ -724,7 +724,7 @@ jobs:
           retention-days: 7
 
       - name: Upload test results
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         if: always()
         with:
           name: integration-test-results-php${{ inputs.php-version }}
@@ -874,7 +874,7 @@ jobs:
           INPUTS_DEBUG: ${{ inputs.debug }}
 
       - name: Upload test results
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         if: always()
         with:
           name: integration-test-results-php${{ inputs.php-version }}
@@ -1038,7 +1038,7 @@ jobs:
           INPUTS_DEBUG: ${{ inputs.debug }}
 
       - name: Upload test results
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         if: always()
         with:
           name: rest-api-test-results-php${{ inputs.php-version }}
@@ -1202,7 +1202,7 @@ jobs:
           INPUTS_DEBUG: ${{ inputs.debug }}
 
       - name: Upload test results
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         if: always()
         with:
           name: graphql-test-results-php${{ inputs.php-version }}
