@@ -1,0 +1,58 @@
+# Refuses, before anything deploys, a GitHub release that isn't a versioned build. Call it first from a
+# workflow triggered by `release`, and make every deploy job need it:
+#
+# - a published Pre-release must be tagged vX.Y.Z-rc.N, such as v1.4.0-rc.2;
+# - a published Release must be tagged vX.Y.Z, such as v1.4.0;
+# - a Pre-release promoted to a Release is refused: publish a new Release, tagged vX.Y.Z, from the same
+#   commit instead;
+# - any other event is refused.
+#
+# No number has a leading zero, as in semver.
+#
+# The event reaches the script only through `env`, never interpolated into it, so a tag can't inject
+# shell. See docs/release-check.md for every tag and event it accepts and refuses.
+name: 🏷️ Release Check
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  release-check:
+    name: Check the release's tag
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Check the release's tag
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          TAG: ${{ github.event.release.tag_name }}
+        # Each refusal stays on one line, so the message a caller sees can be found here whole.
+        # yamllint disable rule:line-length
+        run: |
+          number='(0|[1-9][0-9]*)'
+          release="^v$number\.$number\.$number\$"
+          pre_release="^v$number\.$number\.$number-rc\.$number\$"
+          refuse() {
+            echo "::error::$1"
+            exit 1
+          }
+          case "$EVENT_NAME/$EVENT_ACTION" in
+            release/prereleased)
+              [[ "$TAG" =~ $pre_release ]] ||
+                refuse "A Pre-release deploys only when tagged vX.Y.Z-rc.N, such as v1.4.0-rc.2, not $TAG."
+              ;;
+            release/released)
+              ! [[ "$TAG" =~ $pre_release ]] ||
+                refuse "$TAG is a Pre-release promoted to a Release, which never deploys: publish a new Release, tagged vX.Y.Z, from the same commit."
+              [[ "$TAG" =~ $release ]] ||
+                refuse "A Release deploys only when tagged vX.Y.Z, such as v1.4.0, not $TAG."
+              ;;
+            *)
+              refuse "Only a published Pre-release or Release deploys, not a ${EVENT_NAME}${EVENT_ACTION:+ ($EVENT_ACTION)} event."
+              ;;
+          esac
+          echo "$TAG may deploy."
+        # yamllint enable rule:line-length
