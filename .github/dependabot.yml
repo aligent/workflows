@@ -19,7 +19,8 @@ updates:
     ignore:
       - dependency-name: "@adobe/aio-cli"
         update-types: ["version-update:semver-major"]
-      # Pinned in package.json overrides: 1.4.14+ breaks @mischnic/json-sourcemap (Parcel).
+      # 1.4.14+ breaks @mischnic/json-sourcemap (Parcel). v11 pins 1.4.13 in package.json
+      # overrides; v12 gets it from @adobe/aio-lib-web 8.0.1, which pins it upstream.
       - dependency-name: "@lezer/lr"
     groups:
       aio-cli:
